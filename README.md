@@ -53,6 +53,10 @@ Python 3.10+ is recommended. Install dependencies with `python -m pip install -r
 
 The scripts accept `--help` for configuration options. For the full three-variant, three-seed comparison, run `scripts/run_comparison.ps1`. It trains the classifier only when its checkpoint is absent, trains each DQN variant, evaluates each best validation checkpoint on the held-out test set, and aggregates the results to `runs/comparison.md` and `.json`. Set a smaller `-Episodes` or `-Seeds` list for a pilot and clearly identify it as such. Checkpoints and run outputs are written under `models/` and `runs/` by default, both excluded from version control.
 
+## Pilot report
+
+The 15-page implementation and pilot-performance report is `output/pdf/DQN_Architecture_Performance_Report.pdf`. It includes the measured CPU pilot, its limitations, and five charts. The underlying per-agent checkpoints, CSV logs, and evaluation JSON are stored outside the repository in `D:\DQNProjectData\pilot`; `reports/build_assets.py` aggregates those artifacts and recreates the figures and summary JSON.
+
 ## Evaluation and interpretation
 
 Evaluation reports full-image classifier accuracy, selected-crop accuracy, precision, recall, macro F1, average steps, and classifier calls. The agent receives only image crops. Ground-truth labels are used inside the training environment to calculate reward and by evaluation code for metrics; they never enter the agent observation, action selection, or crop selection at evaluation. Run at least three seeds for a final comparison and report mean ± standard deviation. Do not claim an improvement until results from the downloaded dataset have actually been produced.

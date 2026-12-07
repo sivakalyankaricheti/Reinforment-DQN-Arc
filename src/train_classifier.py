@@ -12,7 +12,7 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 from .classifier import classifier_transform, create_classifier
-from .data import CLASS_NAMES, SceneDataset, collect_records, stratified_split
+from .data import CLASS_NAMES, SceneDataset, collect_records, limit_per_class, stratified_split
 
 
 def parse_args():
@@ -23,6 +23,8 @@ def parse_args():
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--validation-fraction", type=float, default=0.15)
+    parser.add_argument("--max-train-per-class", type=int, default=None,
+                        help="Balanced subset for pilot runs; omit to use every training image")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--no-pretrained", action="store_true", help="Do not initialize from ImageNet weights")
@@ -37,6 +39,8 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     records = collect_records(args.data_dir, "seg_train")
     train_records, val_records = stratified_split(records, args.validation_fraction, args.seed)
+    if args.max_train_per_class is not None:
+        train_records = limit_per_class(train_records, args.max_train_per_class, args.seed)
     train_loader = DataLoader(SceneDataset(train_records, classifier_transform(True)), batch_size=args.batch_size,
                               shuffle=True, num_workers=args.workers, pin_memory=device.type == "cuda")
     val_loader = DataLoader(SceneDataset(val_records, classifier_transform(False)), batch_size=args.batch_size,

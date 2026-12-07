@@ -4,3 +4,7 @@ runs/
 .venv/
 __pycache__/
 *.py[cod]
+reports/.mplconfig/
+reports/pdf_render*/
+reports/rendered/
+reports/DQN_Architecture_Performance_Report.docx

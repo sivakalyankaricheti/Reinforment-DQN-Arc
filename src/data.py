@@ -70,6 +70,20 @@ def stratified_split(
     return train, validation
 
 
+def limit_per_class(records: list[ImageRecord], count: int, seed: int = 42) -> list[ImageRecord]:
+    """Return a reproducible balanced subset for small compute pilots."""
+    if count < 1:
+        raise ValueError("count must be positive")
+    rng = np.random.default_rng(seed)
+    subset: list[ImageRecord] = []
+    for label in range(len(CLASS_NAMES)):
+        group = [record for record in records if record.label == label]
+        indices = rng.permutation(len(group))[:count]
+        subset.extend(group[i] for i in indices)
+    rng.shuffle(subset)
+    return subset
+
+
 class SceneDataset(Dataset):
     """Path-backed image dataset; does not load the full corpus into RAM."""
 
