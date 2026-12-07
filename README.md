@@ -57,6 +57,10 @@ The scripts accept `--help` for configuration options. For the full three-varian
 
 The 15-page implementation and pilot-performance report is `output/pdf/DQN_Architecture_Performance_Report.pdf`. It includes the measured CPU pilot, its limitations, and five charts. The underlying per-agent checkpoints, CSV logs, and evaluation JSON are stored outside the repository in `D:\DQNProjectData\pilot`; `reports/build_assets.py` aggregates those artifacts and recreates the figures and summary JSON.
 
+## Run in Google Colab
+
+Open the [DQN architecture comparison notebook in Google Colab](https://colab.research.google.com/github/sivakalyankaricheti/Reinforment-DQN-Arc/blob/main/notebooks/DQN_Architectures_Google_Colab.ipynb). Select a GPU runtime, run the cells in order, and provide a Kaggle API token if prompted. The default quick mode runs a small pilot; change `RUN_MODE` to `"benchmark"` for the three-seed full comparison. The notebook saves checkpoints, logs, and comparison results in the Colab runtime; download or copy any files you want to keep before the session ends.
+
 ## Evaluation and interpretation
 
 Evaluation reports full-image classifier accuracy, selected-crop accuracy, precision, recall, macro F1, average steps, and classifier calls. The agent receives only image crops. Ground-truth labels are used inside the training environment to calculate reward and by evaluation code for metrics; they never enter the agent observation, action selection, or crop selection at evaluation. Run at least three seeds for a final comparison and report mean ± standard deviation. Do not claim an improvement until results from the downloaded dataset have actually been produced.
